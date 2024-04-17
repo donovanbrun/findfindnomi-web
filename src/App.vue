@@ -11,6 +11,13 @@ const answers = ref<[]>([]);
 const answerImage = ref("");
 const score = ref(1000);
 
+const reduceScore = (value: number) => {
+    if (score.value - value > 0)
+        score.value -= value;
+    else
+        score.value = 0;
+};
+
 const showModal = ref(false);
 
 const init = () => {
@@ -63,6 +70,8 @@ const onSubmit = () => {
             alert("Wrong answer!");
             if (score.value - 100 > 0)
                 score.value -= 100;
+            else
+                score.value = 0;
         }
     });
 };
@@ -98,7 +107,8 @@ const onSubmit = () => {
             </div>
         </div>
         <div class="questions-zone">
-            <Question v-for="(question, index) in questions" :key="index" :question="question" :fruitId="fruit?.id">
+            <Question v-for="(question, index) in questions" :key="index" :question="question" :fruitId="fruit?.id"
+                :reduceScore="reduceScore">
             </Question>
         </div>
     </div>
@@ -106,6 +116,7 @@ const onSubmit = () => {
 
 <style scoped>
 .modal-zone {
+    z-index: 1000;
     position: fixed;
     top: 0;
     left: 0;

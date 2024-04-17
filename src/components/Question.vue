@@ -16,6 +16,10 @@ const props = defineProps({
     fruitId: {
         type: Number,
         required: true
+    },
+    reduceScore: {
+        type: Function,
+        required: true
     }
 });
 
@@ -33,6 +37,8 @@ const onClick = () => {
         answer.value = res.answer.length > 0 ? res.answer : "Unknown";
         used.value = true;
     });
+
+    props.reduceScore(question.value.level * 100);
 }
 </script>
 
