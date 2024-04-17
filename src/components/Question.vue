@@ -38,7 +38,7 @@ const onClick = () => {
         used.value = true;
     });
 
-    props.reduceScore(question.value.level * 100);
+    props.reduceScore(question.value.level * 50);
 }
 </script>
 
