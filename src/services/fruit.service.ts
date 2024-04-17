@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const url = 'http://localhost:3000/';
+const url = import.meta.env.VITE_APP_API_URL || "http://localhost:3000/";
 
 export const getRandomFruit = async () => {
     const res = await axios.get(url + "random");
