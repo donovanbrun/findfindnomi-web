@@ -57,7 +57,6 @@ header {
     height: 10vh;
     text-align: center;
     padding: 1rem;
-    background-color: #062224;
 }
 
 .game {
@@ -65,7 +64,14 @@ header {
     justify-content: space-evenly;
     align-items: center;
     height: 90vh;
-    background-color: #062224;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .game {
+        flex-direction: column;
+        height: fit-content;
+    }
 }
 
 .fruit-zone {

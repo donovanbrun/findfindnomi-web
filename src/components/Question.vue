@@ -40,6 +40,8 @@ div {
     background-color: #062224;
     border-radius: 2rem;
     cursor: pointer;
+    text-align: center;
+    width: 400px;
 }
 
 .used {
