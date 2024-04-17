@@ -7,7 +7,7 @@ const fruit = ref();
 const guess = ref("");
 const questions = ref<[]>([]);
 
-onMounted(() => {
+const init = () => {
     getRandomFruit().then((f: any) => {
         fruit.value = f;
     });
@@ -15,15 +15,24 @@ onMounted(() => {
     getQuestions().then((q: any) => {
         questions.value = q;
     });
+
+    // reset questions
+    questions.value.forEach((q: any) => {
+        q.used = false;
+    });
+
+    guess.value = "";
+};
+
+onMounted(() => {
+    init();
 });
 
 const onSubmit = () => {
     getGuess(fruit?.value?.id, guess.value).then((res: any) => {
         if (res.correct) {
             alert("Correct answer!");
-            getRandomFruit().then((f: any) => {
-                fruit.value = f;
-            });
+            init();
         } else {
             alert("Wrong answer!");
         }

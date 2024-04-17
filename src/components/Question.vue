@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { defineProps, ref } from 'vue';
+import { defineProps, ref, watch } from 'vue';
 import { getAnswer } from '../services/fruit.service';
 
 const props = defineProps({
@@ -22,6 +22,11 @@ const props = defineProps({
 const question = ref(props.question);
 const answer = ref("Unknown");
 const used = ref(false);
+
+watch(() => props.question, (newValue) => {
+    question.value = newValue;
+    used.value = false;
+});
 
 const onClick = () => {
     getAnswer(question.value.id, props.fruitId).then((res) => {
