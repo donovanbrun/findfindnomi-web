@@ -7,6 +7,11 @@ const fruit = ref();
 const guess = ref("");
 const questions = ref<[]>([]);
 const users = ref<[]>([]);
+const answers = ref<[]>([]);
+const answerImage = ref("");
+const score = ref(1000);
+
+const showModal = ref(false);
 
 const init = () => {
     getRandomFruit().then((f: any) => {
@@ -17,12 +22,9 @@ const init = () => {
         questions.value = q;
     });
 
-    // reset questions
-    questions.value.forEach((q: any) => {
-        q.used = false;
-    });
-
     guess.value = "";
+    showModal.value = false;
+    score.value = 1000;
 };
 
 onMounted(() => {
@@ -43,7 +45,6 @@ const showOptions = ref(false);
 const selectedUser = ref("");
 const selectOption = () => {
     guess.value = selectedUser.value;
-    console.log(guess.value);
     showOptions.value = false;
     selectedUser.value = "";
 }
@@ -51,16 +52,32 @@ const selectOption = () => {
 const onSubmit = () => {
     getGuess(fruit?.value?.id, guess.value).then((res: any) => {
         if (res.correct) {
-            alert("Correct answer!");
-            init();
+            showModal.value = true;
+            answers.value = res.users;
+
+            const url = res.image;
+            const regex = /^(.*?\.png).*$/;
+            const match = url.match(regex);
+            answerImage.value = match ? match[1] : null;
         } else {
             alert("Wrong answer!");
+            if (score.value - 100 > 0)
+                score.value -= 100;
         }
     });
 };
 </script>
 
 <template>
+    <div class="modal-zone" v-if="showModal">
+        <div class="modal">
+            <h2>Correct answer!</h2>
+            <p>{{ answers.join(", ") }}</p>
+            <p>Score : {{ score }}</p>
+            <img :src="answerImage" alt="Answer image" height="360" />
+            <button @click="init">Next</button>
+        </div>
+    </div>
     <header>
         <h1>Which One Piece character has/had this devil fruit ?</h1>
     </header>
@@ -88,6 +105,27 @@ const onSubmit = () => {
 </template>
 
 <style scoped>
+.modal-zone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background-color: #042D30;
+    padding: 2rem;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 header {
     height: 10vh;
     text-align: center;
