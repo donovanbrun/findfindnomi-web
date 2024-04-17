@@ -21,3 +21,8 @@ export const getGuess = async (fruitId: number, guess: string) => {
     const res = await axios.get(`${url}guess?fruitId=${fruitId}&guess=${guess}`);
     return res.data;
 }
+
+export const searchUsers = async (name: string) => {
+    const res = await axios.get(`${url}search?name=${name}`);
+    return res.data;
+}
