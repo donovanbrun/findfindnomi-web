@@ -33,6 +33,8 @@ watch(() => props.question, (newValue) => {
 });
 
 const onClick = () => {
+    if (used.value) return;
+
     getAnswer(question.value.id, props.fruitId).then((res) => {
         answer.value = res.answer.length > 0 ? res.answer : "Unknown";
         used.value = true;
